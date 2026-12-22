@@ -1,0 +1,234 @@
+.game-summary{margin-bottom:20px}.game-note{margin:0 20px 14px}.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 18px 18px;max-height:620px;overflow:auto}.game-card{display:flex;align-items:center;min-width:0;gap:10px;padding:12px;background:var(--panel);box-shadow:none}.game-card-symbol{position:relative;display:grid;place-items:center;flex:0 0 59px;height:66px;border-radius:10px;background:linear-gradient(135deg,#529ddc,#604cc2);color:#fff6db;font:bold 24px Georgia,serif;border:1px solid #8cace9}.game-card-symbol .cost{width:19px;height:19px;font-size:10px;top:3px;left:3px}.game-card-details{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.game-card-details h3{font-size:14px;overflow-wrap:anywhere}.game-card-details .sub{font-size:11px;margin:0}.game-status{font-size:10px;display:inline-block;padding:3px 5px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}.game-status.ready{color:var(--green);border-color:#53a483}.game-card .btn{font-size:10px;white-space:normal;padding:4px 7px}.game-player{margin-top:18px}.game-profile{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.game-profile h3 span{font-size:12px}.game-profile .cards-summary{margin-top:10px}@media(max-width:1120px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.game-grid{grid-template-columns:1fr;max-height:500px}}
+.advanced-deck{margin-bottom:16px}.advanced-content{padding:0 18px 18px;min-width:0}.advanced-state{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted);white-space:nowrap}.advanced-state.ready{color:var(--green);border-color:#53a483}.advanced-state.error{color:var(--ink);border-color:#e89b48;background:rgba(232,155,72,.13)}.advanced-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}.advanced-controls label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}.advanced-controls select,.advanced-controls input,.advanced-card-form select{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;padding:9px}.advanced-controls select:focus-visible,.advanced-controls input:focus-visible,.advanced-card-form select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.advanced-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:14px 0}.advanced-slot{min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:9px;border:1px dashed var(--line);background:rgba(98,134,200,.06)}.advanced-slot small{font-size:11px;color:var(--muted)}.advanced-slot strong{font-size:13px;overflow-wrap:anywhere;color:var(--ink)}.advanced-slot.filled{border-style:solid;border-color:#8367dc;background:rgba(131,103,220,.13)}.advanced-slot.locked{opacity:.58}.advanced-content h3{font-size:14px;margin:15px 0 8px}.advanced-form-list{display:flex;flex-direction:column;gap:6px}.advanced-card-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,150px);align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;border-radius:8px}.advanced-card-form strong{font-size:13px;color:var(--ink)}.advanced-card-form p{font-size:11px;margin:4px 0 0;line-height:1.45}.advanced-card-form select{font-size:12px}.advanced-tip{font-size:12px;line-height:1.5;margin:12px 0 0}.advanced-errors{padding:10px 12px;margin:12px 0;border:1px solid #e89b48;border-radius:9px;background:rgba(232,155,72,.09);font-size:12px;line-height:1.5;color:var(--ink)}.advanced-errors p{margin:4px 0}.advanced-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.advanced-share a{text-decoration:none}.advanced-share .sub{flex-basis:100%;font-size:11px}.card-form-label{display:block;padding:2px 3px;font-size:10px;font-weight:bold;text-align:center;background:#563aa1;color:#fff;border-radius:0 0 5px 5px}.card-form-label.hero{background:#a05413}.card-form-label.champion{background:#a16d13}@media(max-width:540px){.advanced-content{padding:0 12px 12px}.advanced-controls{grid-template-columns:1fr}.advanced-slots{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.advanced-card-form{grid-template-columns:1fr}.advanced-state{white-space:normal}}
+.coach-report{margin:16px 0;min-width:0}.coach-body{padding:0 18px 18px;min-width:0}.coach-plan{border-left:3px solid var(--blue);padding:10px 12px;background:rgba(73,148,244,.10);border-radius:0 8px 8px 0;line-height:1.55;margin:0 0 16px}.coach-body h3{font-size:16px;margin:20px 0 9px}.coach-coverage,.coach-pairs,.coach-matchups,.coach-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}.coach-item{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start;gap:7px}.coach-item strong{font-size:13px;overflow-wrap:anywhere}.coach-line{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.coach-item small,.coach-item p,.coach-item li{font-size:12px;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}.coach-item ul{margin:0;padding-left:16px}.coach-status{border-radius:6px;padding:4px 7px;white-space:nowrap;font-size:10px;font-weight:bold;border:1px solid var(--line)}.coach-status.covered,.coach-status.prepared{color:var(--green);border-color:#51a97b;background:rgba(81,169,123,.10)}.coach-status.limited{color:var(--ink);border-color:#d5a34c;background:rgba(213,163,76,.13)}.coach-status.exposed,.coach-status.missing{color:var(--ink);border-color:#e48070;background:rgba(228,128,112,.13)}.coach-label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);margin-top:10px;max-width:350px}.coach-label select{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:9px;border-radius:8px;font:inherit}.coach-locks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.coach-locks button:disabled{opacity:.7;cursor:not-allowed}.coach-results{margin-top:12px}.coach-open{margin-top:14px;width:100%}.coach-disclaimer{margin:14px 0 0;font-size:11px;line-height:1.5}.coach-generator{margin-top:18px}.coach-compact .coach-coverage{grid-template-columns:1fr}.coach-compact .coach-item{padding:9px}.coach-compact .coach-body{padding:0 14px 14px}@media(max-width:540px){.coach-body{padding:0 12px 12px}.coach-coverage,.coach-pairs,.coach-matchups,.coach-results{grid-template-columns:1fr}}
+
+/* Shared workspace typography, comfortable layout and responsive controls.
+   Keep this loaded with DeckSmith so newly added features receive their styles. */
+.shell {
+  --space-panel: 24px;
+  --space-section: 24px;
+  --space-control: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  word-spacing: .035em;
+}
+.shell main { min-width: 0; }
+.shell h1 { letter-spacing: -.5px; line-height: 1.2; }
+.shell h2 { letter-spacing: -.15px; line-height: 1.35; font-size: 20px; }
+.shell h3 { line-height: 1.4; }
+.shell p, .shell .sub { line-height: 1.65; overflow-wrap: anywhere; }
+.shell .sub { font-size: 13px; margin-top: 7px; }
+.shell .title { gap: 16px; margin-bottom: var(--space-section); }
+.shell .title > div { min-width: 0; }
+.shell .title .sub { margin-top: 9px; max-width: 680px; }
+.shell .actions { gap: 10px 12px; align-items: center; }
+.shell .btn { min-height: 40px; padding: 10px 14px; line-height: 1.45; white-space: normal; text-align: center; }
+.shell .btn.small { min-height: 36px; padding: 8px 12px; font-size: 12px; }
+.shell .chip { padding: 9px 12px; font-size: 12px; line-height: 1.4; white-space: normal; }
+.shell .chips { gap: 8px; }
+.shell .count, .shell .tag { line-height: 1.45; white-space: normal; flex: 0 0 auto; padding: 7px 10px; }
+.shell .head, .shell .heading { gap: 12px 16px; align-items: flex-start; flex-wrap: wrap; }
+.shell .head > div, .shell .heading > div { min-width: 0; }
+.shell .head { padding: var(--space-panel) var(--space-panel) 18px; }
+.shell .head .sub { margin-top: 7px; line-height: 1.6; }
+.shell .notice { padding: 16px 18px; margin-bottom: 20px; font-size: 13px; line-height: 1.65; }
+.shell .tools { gap: 12px; padding: 0 var(--space-panel) 18px; }
+.shell .search, .shell select, .shell textarea {
+  min-width: 0; padding: 12px 13px; font-size: 14px; line-height: 1.5;
+}
+.shell .form { padding: var(--space-panel); }
+.shell .form h2 { margin-bottom: 12px; }
+.shell .form label { margin: 18px 0 8px; font-size: 13px; font-weight: 600; }
+.shell .form .btn { margin-top: 18px; }
+.shell .form .sub { margin-top: 10px; }
+.shell .form .sub:empty { display: none; }
+.shell .footer { margin-top: 30px; font-size: 12px; line-height: 1.65; }
+.shell .sidefoot { line-height: 1.7; font-size: 12px; padding: 17px 10px; }
+.shell .topbar { gap: 16px; min-height: 60px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.shell .top-right { gap: 10px; flex-wrap: wrap; align-items: center; }
+.shell .nav { gap: 12px; min-height: 44px; line-height: 1.35; }
+.shell .navlabel { padding-top: 18px; }
+
+/* Deck workshop and card library */
+.work { gap: var(--space-section); }
+.work > div { min-width: 0; display: flex; flex-direction: column; gap: var(--space-section); }
+.work > div > .panel { margin: 0 !important; }
+.deckpanel { container-type: inline-size; }
+.deck-title { line-height: 1.45; padding: 3px 0 6px; max-width: 100%; width: min(100%, 320px); min-width: 0; letter-spacing: -.15px; }
+.deck {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px; padding: 0 var(--space-panel) 20px;
+}
+.card { min-width: 0; display: flex; flex-direction: column; }
+.card .art { flex: 0 0 auto; width: 100%; }
+.card .name { display: flex; justify-content: center; align-items: center; width: 100%; flex: 1; min-height: 43px; font-size: 12px; line-height: 1.4; padding: 8px 5px; overflow-wrap: anywhere; word-break: normal; }
+.card .role-label { font-size: 11px; line-height: 1.45; padding: 4px 5px 8px; overflow-wrap: anywhere; }
+.card-form-label { width: 100%; padding: 5px 4px; font-size: 11px; line-height: 1.4; }
+.empty { height: auto; min-height: 130px; gap: 7px; }
+.empty small { font-size: 12px; }
+.catalog { grid-template-columns: repeat(auto-fit,minmax(min(100%,106px),1fr)); gap: 13px; padding: 0 var(--space-panel) var(--space-panel); }
+.catalog .name { min-height: 42px; font-size: 12px; }
+.catalog .art { height: 82px; }
+.metrics { margin: 0 var(--space-panel) 20px; gap: 0; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.metrics .metric { min-width: 0; padding: 17px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.metrics .metric label { margin: 0; font-size: 12px; line-height: 1.5; }
+.metrics .metric strong { font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+.deckfoot { padding: 16px var(--space-panel); gap: 12px; flex-wrap: wrap; font-size: 12px; }
+.analysis { padding: var(--space-panel); }
+.score-row { gap: 18px; margin: 24px 0 22px; flex-wrap: wrap; }
+.score-item { flex: 1 1 140px; min-width: 0; }
+.score-item p { font-size: 13px; line-height: 1.6; }
+.bar { margin: 16px 0; }
+.bar-label { gap: 12px; font-size: 13px; line-height: 1.4; margin-bottom: 8px; }
+.findings { margin-top: 20px; padding-top: 18px; }
+.findings h3 { margin-bottom: 10px; }
+.finding { gap: 12px; padding: 13px 0; font-size: 13px; line-height: 1.65; border-bottom: 1px solid var(--line); }
+.finding:last-child { border-bottom: 0; }
+.finding i { flex-shrink: 0; margin-top: 2px; }
+.finding span { min-width: 0; overflow-wrap: anywhere; }
+.finding small { font-size: 12px; line-height: 1.65; }
+.analysis > .btn { margin-top: 18px; }
+
+/* Battle setup: separate each label, special slot and card form. */
+.advanced-deck { margin-bottom: var(--space-section); }
+.advanced-content { padding: 0 var(--space-panel) var(--space-panel); display: flex; flex-direction: column; gap: 16px; }
+.advanced-state { padding: 8px 11px; white-space: normal; }
+.advanced-controls { gap: 14px; margin: 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); }
+.advanced-controls label { gap: 8px; font-size: 13px; }
+.advanced-controls select, .advanced-controls input, .advanced-card-form select { padding: 11px 12px; font-size: 13px; line-height: 1.5; }
+.advanced-slots { gap: 12px; margin: 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); }
+.advanced-slot { padding: 15px; gap: 8px; }
+.advanced-slot small { font-size: 12px; line-height: 1.5; }
+.advanced-slot strong { font-size: 14px; line-height: 1.5; }
+.advanced-content h3 { margin: 4px 0 0; font-size: 16px; }
+.advanced-form-list { gap: 10px; }
+.advanced-card-form { padding: 14px; gap: 14px; grid-template-columns: minmax(0,1fr) minmax(115px,160px); }
+.advanced-card-form strong { font-size: 14px; }
+.advanced-card-form p { font-size: 12px; line-height: 1.65; margin: 6px 0 0; }
+.advanced-tip { margin: 0; font-size: 13px; line-height: 1.65; }
+.advanced-errors { margin: 0; padding: 14px 16px; line-height: 1.65; }
+.advanced-errors p { margin: 6px 0; }
+.advanced-share { margin: 0; gap: 10px 12px; }
+.advanced-share .sub { font-size: 12px; }
+
+/* Coach: ensure every checklist and recommendation has its own space. */
+.coach-report { margin: var(--space-section) 0; }
+.coach-body, .coach-compact .coach-body { display: flex; flex-direction: column; gap: 16px; padding: 0 var(--space-panel) var(--space-panel); align-items: stretch; }
+.coach-body > .btn:not(.coach-open) { align-self: flex-start; }
+.coach-plan { margin: 0; padding: 14px 16px; line-height: 1.65; font-size: 14px; }
+.coach-body h3 { font-size: 16px; margin: 9px 0 0; line-height: 1.4; }
+.coach-body .sub { margin: 0; }
+.coach-coverage, .coach-pairs, .coach-matchups, .coach-results { gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.coach-item, .coach-compact .coach-item { padding: 15px; gap: 10px; }
+.coach-item strong { font-size: 14px; line-height: 1.5; }
+.coach-line { gap: 8px 16px; align-items: baseline; }
+.coach-item small, .coach-item p, .coach-item li { font-size: 13px; line-height: 1.65; }
+.coach-item li + li { margin-top: 7px; }
+.coach-item ul { padding-left: 20px; }
+.coach-status { padding: 5px 9px; font-size: 11px; line-height: 1.4; white-space: normal; }
+.coach-label { gap: 8px; margin: 0; font-size: 13px; }
+.coach-locks { gap: 9px; margin: 0; }
+.coach-results { margin: 0; }
+.coach-open { margin: 0; }
+.coach-disclaimer { font-size: 12px; line-height: 1.65; margin: 0; }
+.coach-generator { margin: var(--space-section) 0 0; }
+
+/* Explore, saved decks, academy and dialogs */
+.tiles { grid-template-columns: repeat(auto-fit,minmax(min(100%,315px),1fr)); gap: var(--space-section); }
+.tile { padding: var(--space-panel); min-width: 0; display: flex; flex-direction: column; gap: 12px; container-type: inline-size; }
+.tile h2, .tile h3 { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.tile p { line-height: 1.65; font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+.tile > .btn { margin: 0; align-self: flex-start; }
+.tile .actions { margin-top: 4px; gap: 9px; }
+.tile .actions .btn { margin: 0; }
+.mini { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+.mini .art { height: 58px; }
+.tile .mini .name, .comparison .mini .name { min-height: 40px; display: flex; align-items: center; font-size: 11px; padding: 7px 4px; line-height: 1.4; overflow-wrap: anywhere; }
+.explore-filters { margin-top: 10px; }
+#filterstatus { margin-bottom: 18px; }
+.modalbox { padding: 24px; line-height: 1.6; }
+.modalbox h2 { line-height: 1.35; margin-bottom: 13px; }
+.modalbox .sub { line-height: 1.65; margin-bottom: 13px; }
+.modalbox .actions { gap: 12px; margin-top: 16px; }
+.comparison { gap: 14px; margin: 20px 0; }
+.comparison .tile { padding: 14px; gap: 10px; }
+.comparison .mini { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.cards-summary { gap: 8px 9px; margin: 14px 0; }
+.cards-summary span { font-size: 12px; padding: 6px 9px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* Official game data and player lookup */
+.game-summary { margin-bottom: var(--space-section); }
+.game-note { margin: 0 var(--space-panel) 18px; }
+.game-grid { gap: 14px; padding: 0 var(--space-panel) var(--space-panel); grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.game-card { gap: 14px; padding: 16px; align-items: flex-start; }
+.game-card-details { gap: 8px; min-width: 0; }
+.game-card-details h3 { font-size: 15px; line-height: 1.4; }
+.game-card-details .sub { font-size: 12px; line-height: 1.6; margin: 0; }
+.game-status { font-size: 11px; padding: 5px 8px; line-height: 1.4; }
+.game-card .btn { font-size: 12px; padding: 8px 10px; }
+.game-player { margin-top: var(--space-section); }
+.game-player form { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
+.game-player form label, .game-player form .btn { margin: 0; }
+.game-player form .search { width: min(100%,420px); }
+.game-profile { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; margin-top: 22px; }
+.game-profile h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; line-height: 1.45; }
+.game-profile h3 .sub { display: inline-block; margin-left: 6px; }
+.game-profile > .btn { align-self: flex-start; margin: 0; }
+.game-profile .cards-summary { margin: 0; }
+
+/* Layout is driven by available room, not by a fixed number of narrow cards. */
+@container (min-width: 790px) {
+  .deck { grid-template-columns: repeat(8,minmax(0,1fr)); }
+}
+@container (max-width: 345px) {
+  .deck { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (max-width: 245px) {
+  .mini, .comparison .mini { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 1140px) {
+  .shell { --space-panel: 20px; --space-section: 20px; }
+}
+@media(max-width: 900px) {
+  .shell .sidebar { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 14px; overflow: visible; }
+  .shell .brand { grid-column: 1/-1; padding: 0 0 7px; }
+  .shell .brand span:last-child { display: inline; }
+  .shell .nav { margin: 0; padding: 10px 9px; justify-content: center; text-align: center; white-space: normal; line-height: 1.4; font-size: 13px; min-width: 0; }
+  .shell .nav.active { padding: 10px 9px; }
+  .shell .topbar { padding: 12px 18px; }
+}
+@media(max-width: 600px) {
+  .shell { --space-panel: 16px; --space-section: 20px; }
+  .shell .sidebar { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .shell .title { gap: 14px; }
+  .shell h1 { font-size: 29px; }
+  .shell h2 { font-size: 18px; }
+  .shell .content { padding: 22px 12px 30px; }
+  .shell .btn { padding: 10px 12px; }
+  .shell .topbar { font-size: 12px; gap: 12px; padding: 12px; }
+  .shell .head { padding-bottom: 15px; }
+  .deck { gap: 9px; }
+  .catalog { grid-template-columns: repeat(auto-fit,minmax(min(100%,90px),1fr)); gap: 10px; }
+  .card .name { min-height: 42px; }
+  .metrics .metric { padding: 13px 9px; }
+  .metrics .metric strong { font-size: 21px; }
+  .advanced-card-form { grid-template-columns: 1fr; gap: 10px; }
+  .advanced-slots { grid-template-columns: repeat(auto-fit,minmax(min(100%,120px),1fr)); }
+  .coach-coverage, .coach-matchups, .coach-pairs, .coach-results { grid-template-columns: 1fr; }
+  .comparison { grid-template-columns: 1fr; }
+  .modalbox { padding: 18px; }
+  .tiles { grid-template-columns: 1fr; }
+}
+@media(max-width: 360px) {
+  .shell .sidebar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .metrics { grid-template-columns: 1fr; }
+  .metrics .metric { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px; }
+  .metrics .metric:last-child { border-bottom: 0; }
+}
+
+/* Preserve the Meta Insights page's dedicated rhythm and form layout. */
+.shell .battle-page > .title { margin: 0; }
+.shell .battle-page .sub { margin-top: 0; }
+.shell .battle-page .head .sub { margin-top: 8px; }
+.shell .battle-page .form h2, .shell .battle-page .form .btn, .shell .battle-page .form label { margin: 0; }
+.shell .battle-page .notice { margin-bottom: 0; }

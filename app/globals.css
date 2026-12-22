@@ -1,0 +1,15 @@
+.deck-title{color:var(--ink)}
+.btn.small:disabled,.btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.screen .title .sub{max-width:660px}
+.screen .heading{min-width:0}
+.card .role-label{color:var(--muted)}
+.comparison .mini{margin-top:12px}
+.tile .mini .name{display:block;font-size:9px;padding:3px 2px;min-height:25px}
+.tile .mini .cost{font-size:9px}
+.tile .mini .card{pointer-events:none}
+.modalbox .notice{margin-top:12px}
+.cards-summary{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.cards-summary span{padding:4px 7px;font-size:11px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.screen .form .sub{margin-top:10px}
+.card:focus-visible,.nav:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:540px){.topbar{gap:8px}.theme-switch #themeLabel{display:none}.top-right{gap:7px}.tile .mini .name{font-size:10px}.deckfoot{gap:8px}.deck-title{min-width:0}.comparison .tile{padding:13px}}
