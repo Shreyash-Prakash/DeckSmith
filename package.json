@@ -1,0 +1,30 @@
+{
+  "name": "decksmith",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent deck-building and strategy workspace (local MVP)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "next start -H 127.0.0.1",
+    "dev": "next dev -H 127.0.0.1",
+    "dev:webpack": "next dev --webpack -H 127.0.0.1",
+    "preview": "next build && next start -H 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "next build",
+    "start:legacy": "node src/server.mjs",
+    "dev:legacy": "node --watch src/server.mjs",
+    "build:offline": "node scripts/check.mjs && node scripts/build.mjs",
+    "test:next": "node scripts/smoke-next.mjs",
+    "api:check": "node --env-file=.env.local scripts/check-game-api.mjs",
+    "api:battles": "node --env-file=.env.local scripts/check-battle-api.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
