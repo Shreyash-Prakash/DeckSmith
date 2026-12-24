@@ -20,7 +20,7 @@ For normal local use, open PowerShell in this project and run:
 npm.cmd run preview
 ```
 
-This builds the current website and starts it in production mode, without development hot reload. Open http://127.0.0.1:3000 and stop it with Ctrl+C. After code changes, stop and rerun the command to see the latest build. Keep the same address and port to retain browser-local decks.
+This builds the current website and starts it in production mode, without development hot reload. Open http://127.0.0.1:3000 and stop it with Ctrl+C. The preview command checks the requested port before rebuilding so it cannot accidentally overwrite the active server's build when that port is occupied. After code changes, stop and rerun the command to see the latest build. Keep the same address and port to retain browser-local decks. If a build already exists, `npm.cmd start` starts it without rebuilding.
 
 For development with automatic updates while editing:
 
@@ -50,7 +50,7 @@ Rebuild the self-contained fallback with `npm.cmd run build:offline`. Run the ea
 ## Current functionality
 
 - Colorful dark mode defaults on; optional light mode with remembered preference.
-- Official battle-card library when connected, with 124 published-name tactical profiles (122 fixed-cost, two contextual-cost), role filters, search, original abstract artwork, and a last-saved local metadata fallback. Exact live profile joins are audited against names and costs.
+- Official battle-card library when connected, with 124 published-name tactical profiles (122 fixed-cost, two contextual-cost), role filters, search, official CDN card artwork (with abstract fallback when unavailable), and a last-saved local metadata fallback. Exact live profile joins are audited against names and costs.
 - Eight-slot deck builder, duplicate prevention, name editing, live elixir average, theoretical cycle, reset/undo, draft autosave.
 - Explainable synergy, defense, spell utility, cost fit and flexibility rubric; not a measured win rate.
 - Legal single-card swap suggestions and side-by-side deck comparison.

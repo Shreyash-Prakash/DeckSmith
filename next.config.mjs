@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // A separate output lets us verify changes without replacing a running preview.
+  ...(process.env.DECKSMITH_ISOLATED_BUILD==='1'?{distDir:'.next-test'}:{}),
   async headers() {
     return [{
       source: '/:path*',

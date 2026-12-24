@@ -11,5 +11,6 @@ dist/
 .DS_Store
 
 .next/
+.next-test/
 next-env.d.ts
 
