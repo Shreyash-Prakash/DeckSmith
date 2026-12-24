@@ -1,0 +1,6 @@
+.shell .elixir-icon { display:inline-block; width:1em; height:1em; vertical-align:-.09em; line-height:1; color:#b16ae8; font-style:normal; background-position:center; background-repeat:no-repeat; background-size:contain; flex-shrink:0; }
+.shell .elixir-badge[data-elixir-artwork="custom"] { background-color:transparent; background-position:center; background-repeat:no-repeat; background-size:140%; border-color:transparent; border-radius:0; box-shadow:none; color:#fff; text-shadow:0 1px 2px #000,0 0 3px #000; -webkit-text-stroke:.3px #302039; font-variant-numeric:tabular-nums; }
+/* Larger corner badges, bounded by the card width to avoid the top-right control. */
+.shell .art .elixir-badge { width:min(42px,44%); height:auto; aspect-ratio:1; left:2px; top:2px; font-size:15px; line-height:1; }
+.shell .mini .art .elixir-badge,.shell .game-card-symbol .elixir-badge { width:min(36px,44%); height:auto; aspect-ratio:1; left:1px; top:1px; font-size:13px; line-height:1; }
+@media(max-width:480px){.shell .art .elixir-badge { font-size:14px; }.shell .mini .art .elixir-badge,.shell .game-card-symbol .elixir-badge { font-size:12px; }}

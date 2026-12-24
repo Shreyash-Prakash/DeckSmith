@@ -1,0 +1,11 @@
+.shell .cloud-panel,.shell .cloud-section{display:grid;gap:16px;margin:0 0 24px;padding:20px}
+.shell .cloud-section{padding:0}
+.shell .cloud-form{display:grid;gap:14px;max-width:480px}
+.shell .cloud-form label{display:grid;gap:8px;font-weight:600}
+.shell .cloud-verification{display:grid;gap:10px;justify-items:start}
+.shell .cloud-email{overflow-wrap:anywhere}
+.shell .cloud-deck{min-width:0;display:flex;flex-direction:column;gap:8px}
+.shell .cloud-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 4px 14px}
+.shell .cloud-rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.shell .cloud-rating select{padding:8px;border-radius:8px}
+.shell .cloud-section .tiles{margin:0}
