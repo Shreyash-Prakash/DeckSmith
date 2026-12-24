@@ -2,6 +2,8 @@ import {normalizeBattleLog} from './battle-log.mjs';
 import {CARDS} from '../domain/catalog.mjs';
 import {DomainError} from '../domain/engine.mjs';
 import {strategyProfile} from '../domain/strategy-profiles.mjs';
+import {officialIcons} from '../domain/card-art.mjs';
+import {createCatalogSnapshotStore} from './catalog-snapshot.mjs';
 const BASE='https://api.clashroyale.com/v1';
 const MAX_BYTES=2*1024*1024;
 const TTL=10*60*1000, STALE_TTL=24*60*60*1000;
@@ -16,7 +18,7 @@ function normalizeCard(raw,kind){
   const matched=editor&&cost===editor.cost?editor:null;
   const profile=kind==='battle-card'?strategyProfile(name,cost):null;
   const rarity=['common','rare','epic','legendary','champion'].includes(raw.rarity)?raw.rarity:null;
-  return {id,name,kind,rarity,elixirCost:cost,maxLevel:optionalInt(raw.maxLevel,1,100),maxEvolutionLevel:optionalInt(raw.maxEvolutionLevel,0,100),maxHeroLevel:optionalInt(raw.maxHeroLevel,0,100),editorialId:matched?.id??null,role:profile?.role??null,strategyAvailable:!!profile&&!profile.variableCost,variableCost:!!profile?.variableCost};
+  return {id,name,kind,rarity,elixirCost:cost,maxLevel:optionalInt(raw.maxLevel,1,100),maxEvolutionLevel:optionalInt(raw.maxEvolutionLevel,0,100),maxHeroLevel:optionalInt(raw.maxHeroLevel,0,100),editorialId:matched?.id??null,role:profile?.role??null,strategyAvailable:!!profile&&!profile.variableCost,variableCost:!!profile?.variableCost,iconUrls:officialIcons(raw.iconUrls)};
 }
 export function normalizeGameCatalog(payload){
   if(!payload||!Array.isArray(payload.items)||!payload.items.length||payload.items.length>1000||(payload.supportItems!==undefined&&!Array.isArray(payload.supportItems))||(payload.supportItems?.length??0)>1000)throw new DomainError('GAME_BAD_DATA','The official API catalog has an unexpected shape.',502);
@@ -53,7 +55,7 @@ async function readJson(response){
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BYTES){await reader.cancel();throw new DomainError('GAME_BAD_DATA','The official API response is unexpectedly large.',502)}chunks.push(value)}}finally{reader.releaseLock()}
   try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw new DomainError('GAME_BAD_DATA','The official API did not return valid JSON.',502)}
 }
-export function createGameClient({getToken=()=>process.env.CLASH_ROYALE_API_KEY,fetcher=globalThis.fetch,clock=()=>Date.now()}={}){
+export function createGameClient({getToken=()=>process.env.CLASH_ROYALE_API_KEY,fetcher=globalThis.fetch,clock=()=>Date.now(),snapshotStore=null}={}){
   let cache=null,inflight=null,cachedToken=null,lastAttempt=0,playerWindowAt=0,playerCalls=0;
   function token(){const key=getToken();if(typeof key!=='string'||!key.trim()||key.includes('PASTE_'))throw new DomainError('GAME_NOT_CONFIGURED','Official API key not configured. Add CLASH_ROYALE_API_KEY to .env.local and restart DeckSmith.',503);return key.trim()}
   async function request(path,key){
@@ -64,11 +66,27 @@ export function createGameClient({getToken=()=>process.env.CLASH_ROYALE_API_KEY,
   async function catalog(){
     const key=token(),now=clock();
     if(cachedToken!==key){cache=null;inflight=null;lastAttempt=0;cachedToken=key}
-    if(cache&&now-cache.at<TTL)return {...cache.data,source:'Supercell official API',fetchedAt:new Date(cache.at).toISOString(),state:'cached'};
+    if(cache&&!cache.stale&&now-cache.at<TTL)return {...cache.data,source:'Supercell official API',fetchedAt:new Date(cache.at).toISOString(),state:'cached'};
     if(inflight)return inflight;
     if(cache&&now-cache.at<STALE_TTL&&lastAttempt&&now-lastAttempt<30_000)return {...cache.data,source:'Supercell official API',fetchedAt:new Date(cache.at).toISOString(),state:'stale',warning:'Previous API fetch failed. Showing the last valid snapshot.'};
     lastAttempt=now;
-    const task=(async()=>{try{const data=normalizeGameCatalog(await request('/cards',key)),at=clock();if(cachedToken===key)cache={data,at};return {...data,source:'Supercell official API',fetchedAt:new Date(at).toISOString(),state:'fresh'};}catch(e){if(cache&&cachedToken===key&&clock()-cache.at<STALE_TTL)return {...cache.data,source:'Supercell official API',fetchedAt:new Date(cache.at).toISOString(),state:'stale',warning:'Live fetch failed. Showing the previous valid snapshot.'};throw e}})();
+    const task=(async()=>{try{
+      const data=normalizeGameCatalog(await request('/cards',key)),at=clock();
+      if(cachedToken===key){cache={data,at};try{await snapshotStore?.write({data,at})}catch{/* Persistence must not block a successful live fetch. */}}
+      return {...data,source:'Supercell official API',fetchedAt:new Date(at).toISOString(),state:'fresh'};
+    }catch(e){
+      if(!cache&&snapshotStore&&cachedToken===key){
+        try{
+          const saved=await snapshotStore.read(),age=clock()-saved?.at;
+          if(saved&&age>=0&&age<STALE_TTL&&saved.cards.every(c=>c?.kind==='battle-card'||c?.kind==='tower-troop')){
+            const data=normalizeGameCatalog({items:saved.cards.filter(c=>c.kind==='battle-card'),supportItems:saved.cards.filter(c=>c.kind==='tower-troop')});
+            cache={data,at:saved.at,stale:true};
+          }
+        }catch{/* Ignore damaged/expired snapshots. */}
+      }
+      if(cache&&cachedToken===key&&clock()-cache.at<STALE_TTL){cache.stale=true;return {...cache.data,source:'Supercell official API',fetchedAt:new Date(cache.at).toISOString(),state:'stale',warning:'Live fetch failed. Showing the previous valid snapshot. '+e.message};}
+      throw e;
+    }})();
     inflight=task;
     try{return await task}finally{if(inflight===task)inflight=null}
   }
@@ -77,4 +95,4 @@ export function createGameClient({getToken=()=>process.env.CLASH_ROYALE_API_KEY,
   async function battleLog(value){const tag=normalizePlayerTag(value),key=token();lookupBudget();return {...normalizeBattleLog(await request('/players/'+encodeURIComponent(tag)+'/battlelog',key),tag),source:'Supercell official API',fetchedAt:new Date(clock()).toISOString()}}
   return {catalog,player,battleLog,isConfigured:()=>{try{token();return true}catch{return false}}};
 }
-export const gameClient=createGameClient();
+export const gameClient=createGameClient({snapshotStore:createCatalogSnapshotStore()});

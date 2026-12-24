@@ -1,6 +1,7 @@
 import {CARDS,getCard} from './catalog.mjs';
 import {createStrategyEngine,DomainError} from './engine.mjs';
 import {strategyProfile} from './strategy-profiles.mjs';
+import {officialIcons} from './card-art.mjs';
 
 // Browser-side metadata, never a credential or a guessed strategy classification.
 export function workshopCatalog(records=[]){
@@ -10,7 +11,7 @@ export function workshopCatalog(records=[]){
     if(r?.kind!=='battle-card'||!Number.isSafeInteger(r.id)||r.id<=0||typeof r.name!=='string'||!r.name.trim()||r.name.length>100)continue;
     const cost=Number.isInteger(r.elixirCost)&&r.elixirCost>=0&&r.elixirCost<=10?r.elixirCost:null;
     const known=getCard(r.editorialId);
-    const officialMetadata={officialId:r.id,maxEvolutionLevel:r.maxEvolutionLevel??null,maxHeroLevel:r.maxHeroLevel??null,rarity:r.rarity??null};
+    const officialMetadata={officialId:r.id,maxEvolutionLevel:r.maxEvolutionLevel??null,maxHeroLevel:r.maxHeroLevel??null,rarity:r.rarity??null,iconUrls:officialIcons(r.iconUrls)};
     if(known&&known.name.toLowerCase()===r.name.toLowerCase()&&known.cost===cost){cards.set(known.id,{...known,...officialMetadata,strategyAvailable:true});continue;}
     // A changed official cost must not inherit an obsolete strategy rating.
     const old=CARDS.find(c=>c.name.toLowerCase()===r.name.toLowerCase());

@@ -35,10 +35,10 @@ npm.cmd run api:check
 This direct connectivity check reports the catalog counts and status without printing the credential. If successful, stop your existing Next.js server with Ctrl+C in its terminal and restart it:
 
 ```powershell
-npm.cmd run dev -- -p 3001
+npm.cmd run preview -- -p 3002
 ```
 
-Open <http://127.0.0.1:3001/>, select **Game Data**, then **Load official catalog**. Try a valid player tag in the player lookup.
+Open <http://127.0.0.1:3002/>, select **Game Data**, then **Load official catalog**. Try a valid player tag in the player lookup. The API check also reports artwork coverage. If the official API rejects access, run `Invoke-RestMethod https://api.ipify.org` on the server machine to identify its outbound public IPv4. Create an API key authorizing that address in the official developer portal and update `.env.local` privately.
 
 ## Troubleshooting
 
@@ -52,7 +52,7 @@ Open <http://127.0.0.1:3001/>, select **Game Data**, then **Load official catalo
 
 ## Scope and data handling
 
-- A validated catalog is cached in server memory for ten minutes. If the API fails, a prior validated snapshot may be displayed for up to 24 hours with an explicit stale label. No persistent cache exists yet.
+- A validated catalog is cached in server memory for ten minutes and persisted to `.data/official-card-catalog.json` (ignored by Git). If the API fails, a prior validated snapshot may be displayed for up to 24 hours with an explicit stale label, even after a restart or port change. Only public card metadata and official artwork URLs are retained; never keys, player profiles, or image binaries.
 - Tower troops are kept separate from battle cards. Only cards matching reviewed editorial names and elixir costs can be used in the current strategy engine. Unknown roles are not guessed.
 - Player lookup shows a limited public profile and current deck. Import is an explicit base-card preview only, omitting card levels and special forms. It is enabled only when all eight cards are supported.
 - The application uses a small process-local lookup limit, not a complete production abuse-prevention system.
